@@ -6,7 +6,7 @@ source "helpers.sh"
 # Icons
 # ###########################################################
 install_official \
-	"papirus-icon-theme" \
+	"papirus-icon-theme breeze-cursors" \
 	"Installing icons..."
 
 # ###########################################################
@@ -34,3 +34,16 @@ else
 fi
 /usr/bin/papirus-folders -C black &> /dev/null || true
 log_sub "Set folder color to black." success
+
+# ###########################################################
+# Cursor theme (SVG / cursors_scalable)
+# ###########################################################
+# cosmic-comp renders SVG cursors (cursors_scalable) at any size, so the
+# enlarged cursor from "shake to find" stays sharp. XCursor-only themes
+# (Adwaita, Pop) top out at 96px and get upscaled, which looks blurry.
+CURSOR_THEME="breeze_cursors"
+log "Setting $CURSOR_THEME as the cursor theme..."
+sudo mkdir -p /etc/profile.d
+echo "export XCURSOR_THEME=\"$CURSOR_THEME\"" | sudo tee /etc/profile.d/cursor-theme.sh > /dev/null
+gsettings set org.gnome.desktop.interface cursor-theme "$CURSOR_THEME" &> /dev/null || true
+log_sub "Set $CURSOR_THEME as the cursor theme (applies on next login)." success

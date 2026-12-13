@@ -52,7 +52,7 @@ This is for my personal use and it's working in progress, so files can be delete
 - [x] Popular development packages (git, python, rustup, fnm...)
 - [x] Shell (zsh, fish, set as default, oh-my-posh)
 - [x] Fonts (font-awesome, firacode-nerd, noto-fonts-cjk...)
-- [x] Icons (papirus)
+- [x] Icons (papirus, breeze cursors)
 - [x] 🏳️ - Amdgpu GPU Drivers
 - [x] 🏳️ - Nvidia GPU Drivers
 - [x] 🏳️ Terminal Applications (fastfetch, btop...)
